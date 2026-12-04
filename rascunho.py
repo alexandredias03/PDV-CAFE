@@ -1,0 +1,41 @@
+NOME_CAFETERIA = "Café conseguimos"
+TAXA_ENTREGA: float  = 0.50 
+VALOR_MIN_FRETE_GRATIS: float = 50 # valor minimo para frete
+DESCONTO_VIP: float = 0.30
+e_vip = False
+
+PRODUTOS = ["Pão","Misto Quente", "Pão na chapa","Café", "Pão de queijo"]
+PRECOS: list[float] = [0.80, 1.0, 1.30, 1.0, 0.50]
+qtd_estoque: list[int] = [20, 2, 3, 0, 30] #unds de medida kg, un por conta disso float
+carrinho = []
+'''
+print(NOME_CAFETERIA) # String texto
+print(TAXA_ENTREGA) # Constante valor fixo 
+print(VALOR_MIN_FRETE_GRATIS) # Constante valor fixo
+print(DESCONTO_VIP) # Float
+print("Produtos: ",PRODUTOS[4]) # Array lista de produtos P�o de queijo
+print("Preços:",PRECOS[4]) # Array lista de precos  0.5
+print(qtd_estoque[4]) #  Array lista estoques 30 em minha visao correto pao de quiejo 50 cents 30 em estoque
+print(carrinho) 
+print(e_vip) # Bool diz se aquele cliente é VIp
+'''
+
+produto_vendido = 4 # futuramente adicionar um input
+qtd_desejada = 2 # futuramente adicionar um input
+
+
+print(PRODUTOS[produto_vendido]) # busca o produto no array que e selecionado na variavel
+print(f"Quantidade da venda: {qtd_desejada}") # imprimi o valor da variavel
+tem_estoque = qtd_desejada <= qtd_estoque[produto_vendido] # cria a variavel nova e faz um calculo do estoque, qtd de produto vendida é menor ou igual qtd do estoque do produto 
+# print(tem_estoque) # bool
+# print("Preço:", PRECOS[produto_vendido]) # busca no array preço e encontra pela variavel setada 
+# print("Em estoque:", qtd_estoque[produto_vendido]) # busca no array estoque e encontra pela variavel setada 
+
+if tem_estoque:
+    qtd_estoque[produto_vendido] -= qtd_desejada # pega a qtd do estoque do produto subtrair pela quantidade vendida / -= subtrair a variavel e atualiza a propria com a subtração 
+    subtotal = qtd_desejada * PRECOS[produto_vendido]
+    print(f"Estoque atual: {qtd_estoque[produto_vendido]}\nA pagar: {subtotal:.2f} R$\nProduto com estoque, adicionado ao carrinho! " )
+    carrinho.append((produto_vendido, subtotal))
+    print(carrinho)
+else:
+    print(f"Produto sem estoque",qtd_estoque[produto_vendido])
