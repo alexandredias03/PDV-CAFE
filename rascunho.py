@@ -20,8 +20,8 @@ print(carrinho)
 print(e_vip) # Bool diz se aquele cliente é VIp
 '''
 
-produto_vendido = 4 # futuramente adicionar um input
-qtd_desejada = 2 # futuramente adicionar um input
+produto_vendido = 3 # futuramente adicionar um input
+qtd_desejada = 5 # futuramente adicionar um input
 
 
 print(PRODUTOS[produto_vendido]) # busca o produto no array que e selecionado na variavel
@@ -38,4 +38,4 @@ if tem_estoque:
     carrinho.append((produto_vendido, subtotal))
     print(carrinho)
 else:
-    print(f"Produto sem estoque",qtd_estoque[produto_vendido])
+    print(f"Estoque insuficiente: ",qtd_estoque[produto_vendido])
