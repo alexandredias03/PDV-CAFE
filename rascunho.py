@@ -1,8 +1,8 @@
 NOME_CAFETERIA = "Café conseguimos"
 TAXA_ENTREGA: float  = 0.50 
 VALOR_MIN_FRETE_GRATIS: float = 50 # valor minimo para frete
-DESCONTO_VIP: float = 0.30
-e_vip = True
+DESCONTO_VIP: float = 0.3
+e_vip = False
 
 PRODUTOS = ["Pão","Misto Quente", "Pão na chapa","Café", "Pão de queijo"]
 PRECOS: list[float] = [0.80, 1.0, 1.30, 1.0, 0.50]
@@ -31,11 +31,15 @@ tem_estoque = qtd_desejada <= qtd_estoque[produto_vendido] # cria a variavel nov
 # print("Preço:", PRECOS[produto_vendido]) # busca no array preço e encontra pela variavel setada 
 # print("Em estoque:", qtd_estoque[produto_vendido]) # busca no array estoque e encontra pela variavel setada 
 
+
 if tem_estoque:
     qtd_estoque[produto_vendido] -= qtd_desejada # pega a qtd do estoque do produto subtrair pela quantidade vendida / -= subtrair a variavel e atualiza a propria com a subtração 
     subtotal = qtd_desejada * PRECOS[produto_vendido]
     if e_vip == True:
-        desconto = subtotal * DESCONTO_VIP   # 2,4
+        desconto = subtotal * DESCONTO_VIP
+        subtotal = subtotal - desconto   # 2,4
+    else:
+        desconto = 0
     print(f"Estoque atual: {qtd_estoque[produto_vendido]}\nA pagar: {subtotal:.2f} R$\nProduto com estoque, adicionado ao carrinho!\nDesconto de {desconto:.2f} " )
     carrinho.append((produto_vendido, subtotal))
     print(carrinho)
