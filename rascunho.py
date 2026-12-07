@@ -2,11 +2,11 @@ NOME_CAFETERIA = "Café conseguimos"
 TAXA_ENTREGA: float  = 0.50 
 VALOR_MIN_FRETE_GRATIS: float = 50 # valor minimo para frete
 DESCONTO_VIP: float = 0.3
-e_vip = False
+e_vip = True
 
 PRODUTOS = ["Pão","Misto Quente", "Pão na chapa","Café", "Pão de queijo"]
 PRECOS: list[float] = [0.80, 1.0, 1.30, 1.0, 0.50]
-qtd_estoque: list[int] = [20, 2, 3, 0, 30] #unds de medida kg, un por conta disso float
+qtd_estoque: list[int] = [20, 2, 3, 100, 30] #unds de medida kg, un por conta disso float
 carrinho = []
 '''
 print(NOME_CAFETERIA) # String texto
@@ -20,8 +20,8 @@ print(carrinho)
 print(e_vip) # Bool diz se aquele cliente é VIp
 '''
 
-produto_vendido = 0 # futuramente adicionar um input
-qtd_desejada = 10 # futuramente adicionar um input
+produto_vendido = 1 # futuramente adicionar um input
+qtd_desejada = 5 # futuramente adicionar um input
 
 
 print(PRODUTOS[produto_vendido]) # busca o produto no array que e selecionado na variavel
@@ -45,3 +45,23 @@ if tem_estoque:
     print(carrinho)
 else:
     print(f"Estoque insuficiente: ",qtd_estoque[produto_vendido])
+
+
+entrega = input("Pra viagem? \n1 - SIM || 2 - NÃO: ")
+
+# VIP sem frete foi uma decisão, e não um esquecimento.
+frete = subtotal <= VALOR_MIN_FRETE_GRATIS
+if entrega == "1":  
+    if frete == True and e_vip == False:
+        distancia = float(input("Qual a distancia: "))
+        custo_frete = distancia * TAXA_ENTREGA
+        print(f"Seu frete é de: {custo_frete} R$")
+    else:
+        print("Frete gratis, Obrigado voltei sempre!")
+elif entrega == "2":
+    print("Obrigado")
+else:
+    print("Erro!")
+
+
+
