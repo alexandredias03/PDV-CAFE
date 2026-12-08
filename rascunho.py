@@ -5,6 +5,7 @@ TAXA_ENTREGA: float  = 0.50
 VALOR_MIN_FRETE_GRATIS: float = 50 # valor minimo para frete
 DESCONTO_VIP: float = 0.3
 e_vip = False
+FORMAS_PAGAMENTOS = ["PIX","Crédito","Débito","Dinheiro"] 
 
 PRODUTOS = ["Pão","Misto Quente", "Pão na chapa","Café", "Pão de queijo"]
 PRECOS: list[float] = [0.80, 1.0, 1.30, 1.0, 0.50]
@@ -22,8 +23,8 @@ print(carrinho)
 print(e_vip) # Bool diz se aquele cliente é VIp
 '''
 
-produto_vendido = 3 # futuramente adicionar um input
-qtd_desejada = 50 # futuramente adicionar um input
+produto_vendido = 0 # futuramente adicionar um input
+qtd_desejada = 3 # futuramente adicionar um input
 
 
 print(PRODUTOS[produto_vendido]) # busca o produto no array que e selecionado na variavel
@@ -36,10 +37,10 @@ tem_estoque = qtd_desejada <= qtd_estoque[produto_vendido] # cria a variavel nov
 
 if tem_estoque:
     qtd_estoque[produto_vendido] -= qtd_desejada # pega a qtd do estoque do produto subtrair pela quantidade vendida / -= subtrair a variavel e atualiza a propria com a subtração 
-    subtotal = qtd_desejada * PRECOS[produto_vendido]
+    subtotal = round(qtd_desejada * PRECOS[produto_vendido], 2) #função round arredonda os numeros
     if e_vip == True:
-        desconto = subtotal * DESCONTO_VIP
-        subtotal = subtotal - desconto   # 2,4
+        desconto = subtotal * DESCONTO_VIP 
+        subtotal = round(subtotal - desconto, 2)   # 2,4 #função round arredonda os numeros
     else:
         desconto = 0
     print(f"Estoque atual: {qtd_estoque[produto_vendido]}\nPedido: {subtotal:.2f} R$\nProduto com estoque, adicionado ao carrinho!\nDesconto de {desconto:.2f} " )
@@ -66,6 +67,32 @@ elif entrega == "2":
     print(f"Pedido a pagar {subtotal:.2f}\nObrigado.")
 else:
     print("Erro!")
+    sys.exit()
+
+metod_pagamento = input("Qual seria a forma de pagamento:\n0 - PIX || 1 - Crédito || 2 - Débito || 3 - Dinheiro:\n")
+
+pagamento = round(subtotal, 2) #função round arredonda os numeros
+
+if metod_pagamento == "0":
+    print("Metodo de pagamento PIX.\nE-mail: cafepag@cafconseguimos.com.br || Telefone: +5511988887777")
+elif metod_pagamento == "1":
+    print("Insira dados do cartão: ")
+elif metod_pagamento == "2":
+    print("Insira dados do cartão: ")
+elif metod_pagamento == "3":
+    print(f"Dinheiro a receber: {pagamento:.2f} R$")
+    a_pagar = float(input("Receber: "))
+    if a_pagar == pagamento:
+        print("Pagamento feito com sucesso!")
+    elif a_pagar > pagamento:
+        troco =  a_pagar - pagamento
+        print(f"Troco: {troco:.2f} R$")
+    elif a_pagar < pagamento:
+        diferenca = pagamento - a_pagar
+        print(f"Falta realizar um pagamento ainda de: {diferenca:.2f} R$")
+else:
+    print("Opção inválida!")
+    sys.exit()
 
 
 
