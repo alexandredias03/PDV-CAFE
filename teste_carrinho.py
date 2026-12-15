@@ -7,12 +7,12 @@ total_carrinho = 0
 for indice, valor in carrinho:
     print(f"{PRODUTOS[indice]}: {valor:.2f}")
     
-
+"""
 for indice, valor in carrinho:
     total_carrinho += valor
     total_carrinho = round(total_carrinho, 2)
 print(f"Total: {total_carrinho:.2f}")
-
+"""
 
 
 
