@@ -16,15 +16,26 @@ total_carrinho = 0
 continuar = "1"
 
 while continuar == "1":
+
     produto = int(input("Digite o id do produto: "))
     if 0 <= produto < len(PRODUTOS):
         quantidade = int(input("Quantidade: "))
         valor = PRECOS[produto]
         carrinho.append((produto, quantidade, valor))
+
     else: 
         print("ID inválido! Escolha um produto válido.")
-        
+
+
+while True: 
+
     continuar = input("Adicionar mais itens? 1 - SIM || 2 - NÃO: ")
+    if continuar == "1" or continuar == "2":
+        break
+    print("Responda 1 ou 2")
+
+quer_pedir = continuar
+
 
 
 for produto, quantidade, valor in carrinho:
