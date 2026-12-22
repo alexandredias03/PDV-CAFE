@@ -26,6 +26,8 @@ while continuar == "1":
     else: 
         print("ID inválido! Escolha um produto válido.")
 
+    if quantidade <= 0 or quantidade > qtd_estoque[produto]: # Parei aqui continuar codigo...
+        print("Não há saldo desse produto.")
 
     while True: 
     
